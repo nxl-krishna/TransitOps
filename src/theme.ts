@@ -1,45 +1,49 @@
 import { createTheme } from "@mui/material/styles";
 
-export const BRAND_GRADIENT = "linear-gradient(135deg, #667eea 0%, #764ba2 100%)";
+// "Fleet command" palette: deep navy + steel teal.
+// Deliberately avoids the purple/pink "AI SaaS" gradient cliché in favor of an
+// authoritative, industrial look suited to a logistics operations console.
+export const BRAND_GRADIENT = "linear-gradient(135deg, #14213D 0%, #1B2F52 100%)";
 export const BRAND_GRADIENT_SOFT =
-  "linear-gradient(135deg, rgba(102,126,234,0.08) 0%, rgba(118,75,162,0.08) 100%)";
-export const BRAND_SHADOW = "0 8px 20px rgba(102, 126, 234, 0.35)";
+  "linear-gradient(135deg, rgba(20,33,61,0.06) 0%, rgba(13,148,136,0.06) 100%)";
+export const BRAND_SHADOW = "0 8px 20px rgba(20, 33, 61, 0.35)";
+export const ACCENT_COLOR = "#0D9488";
 
 const theme = createTheme({
   palette: {
     mode: "light",
     primary: {
-      main: "#667eea",
-      light: "#8b9aff",
-      dark: "#4c63d2",
+      main: "#14213D",
+      light: "#2C3E63",
+      dark: "#0B1526",
     },
     secondary: {
-      main: "#764ba2",
-      light: "#9d6ec5",
-      dark: "#5a3780",
+      main: "#0D9488",
+      light: "#2DD4BF",
+      dark: "#0F766E",
     },
     success: {
-      main: "#10b981",
-      light: "#34d399",
-      dark: "#059669",
+      main: "#15803D",
+      light: "#3FA35E",
+      dark: "#0F5C2C",
     },
     warning: {
-      main: "#f59e0b",
-      light: "#fbbf24",
-      dark: "#d97706",
+      main: "#B45309",
+      light: "#D97706",
+      dark: "#7C2D12",
     },
     error: {
-      main: "#ef4444",
-      light: "#f87171",
-      dark: "#dc2626",
+      main: "#B91C1C",
+      light: "#DC2626",
+      dark: "#7F1D1D",
     },
     info: {
-      main: "#3b82f6",
-      light: "#60a5fa",
-      dark: "#2563eb",
+      main: "#0369A1",
+      light: "#0284C7",
+      dark: "#075985",
     },
     background: {
-      default: "#f6f7fb",
+      default: "#F4F6F8",
       paper: "#ffffff",
     },
     divider: "rgba(15, 23, 42, 0.08)",
@@ -90,9 +94,9 @@ const theme = createTheme({
   components: {
     MuiCssBaseline: {
       styleOverrides: {
-        body: { backgroundColor: "#f6f7fb" },
+        body: { backgroundColor: "#F4F6F8" },
         "*:focus-visible": {
-          outline: "2px solid #667eea",
+          outline: "2px solid #14213D",
           outlineOffset: "2px",
         },
       },
@@ -108,10 +112,10 @@ const theme = createTheme({
         },
         containedPrimary: {
           backgroundImage: BRAND_GRADIENT,
-          boxShadow: "0 4px 14px rgba(102, 126, 234, 0.35)",
+          boxShadow: "0 4px 14px rgba(20, 33, 61, 0.3)",
           "&:hover": {
             backgroundImage: BRAND_GRADIENT,
-            boxShadow: "0 10px 24px rgba(102, 126, 234, 0.45)",
+            boxShadow: "0 10px 24px rgba(20, 33, 61, 0.4)",
             transform: "translateY(-2px)",
           },
           "&:active": {

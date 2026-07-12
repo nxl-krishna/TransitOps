@@ -20,6 +20,7 @@ import { Save, Close } from "@mui/icons-material";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { addDriver, updateDriver } from "../../store/slices/driversSlice";
 import { Driver, DriverDutyStatus } from "../../types";
+import { BRAND_GRADIENT } from "../../theme";
 
 interface DriverFormDialogProps {
   open: boolean;
@@ -168,7 +169,7 @@ const DriverFormDialog: React.FC<DriverFormDialogProps> = ({
     >
       <DialogTitle
         sx={{
-          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          background: BRAND_GRADIENT,
           color: "white",
           fontWeight: 700,
         }}
@@ -326,7 +327,7 @@ const DriverFormDialog: React.FC<DriverFormDialogProps> = ({
           startIcon={<Save />}
           disabled={loading}
           sx={{
-            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            background: BRAND_GRADIENT,
             boxShadow: "0 4px 15px rgba(102, 126, 234, 0.4)",
           }}
         >

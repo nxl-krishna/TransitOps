@@ -24,6 +24,7 @@ import {
 import type { SvgIconComponent } from "@mui/icons-material";
 import { useAppSelector } from "../../store/hooks";
 import type { Expense, ExpenseCategory } from "../../types";
+import { BRAND_GRADIENT } from "../../theme";
 
 interface ExpenseFormDialogProps {
   open: boolean;
@@ -154,7 +155,7 @@ export default function ExpenseFormDialog({
     <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
       <DialogTitle
         sx={{
-          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          background: BRAND_GRADIENT,
           color: "white",
           fontWeight: 600,
         }}

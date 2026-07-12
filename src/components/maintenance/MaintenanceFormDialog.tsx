@@ -170,7 +170,7 @@ export default function MaintenanceFormDialog({
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
       <DialogTitle
         sx={{
-          background: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
+          background: "linear-gradient(135deg, #9A3412 0%, #7C2D12 100%)",
           color: "white",
           fontWeight: 600,
         }}

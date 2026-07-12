@@ -92,7 +92,7 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
             letterSpacing: "-0.5px",
           }}
         >
-          FleetFlow
+          TransitOps
         </Typography>
 
         <Box sx={{ flexGrow: 1 }} />

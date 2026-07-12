@@ -178,7 +178,7 @@ const Login: React.FC = () => {
               <LocalShipping sx={{ fontSize: 24 }} />
             </Box>
             <Typography variant="h5" fontWeight={700} letterSpacing="-0.5px">
-              FleetFlow
+              TransitOps
             </Typography>
           </Box>
         </Box>
@@ -241,7 +241,7 @@ const Login: React.FC = () => {
           alignItems: "center",
           justifyContent: "center",
           p: 3,
-          bgcolor: "#f6f7fb",
+          bgcolor: "#F4F6F8",
         }}
       >
         <Box
@@ -263,7 +263,7 @@ const Login: React.FC = () => {
               <LocalShipping sx={{ color: "white", fontSize: 22 }} />
             </Box>
             <Typography variant="h6" fontWeight={700}>
-              FleetFlow
+              TransitOps
             </Typography>
           </Box>
 

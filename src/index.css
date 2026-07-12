@@ -21,7 +21,7 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #f6f7fb;
+  background-color: #f4f6f8;
 }
 
 code {
@@ -44,20 +44,20 @@ code {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(102, 126, 234, 0.35);
+  background: rgba(20, 33, 61, 0.3);
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(102, 126, 234, 0.6);
+  background: rgba(20, 33, 61, 0.5);
   background-clip: padding-box;
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(102, 126, 234, 0.35) transparent;
+  scrollbar-color: rgba(20, 33, 61, 0.3) transparent;
 }
 
 /* Shared entrance animation for route/page transitions */

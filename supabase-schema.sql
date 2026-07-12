@@ -1,4 +1,4 @@
--- FleetFlow Database Schema for Supabase
+-- TransitOps Database Schema for Supabase
 -- Run this script in your Supabase SQL Editor to create all tables
 
 -- ====================================

@@ -16,6 +16,7 @@ import { LocalizationProvider, DateTimePicker } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { useAppSelector } from "../../store/hooks";
 import type { Trip } from "../../types";
+import { BRAND_GRADIENT } from "../../theme";
 
 interface TripFormDialogProps {
   open: boolean;
@@ -266,7 +267,7 @@ export default function TripFormDialog({
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
       <DialogTitle
         sx={{
-          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          background: BRAND_GRADIENT,
           color: "white",
           fontWeight: 600,
         }}

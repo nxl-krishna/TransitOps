@@ -86,7 +86,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onClose }) => {
           <LocalShipping sx={{ color: "white", fontSize: 18 }} />
         </Box>
         <Typography variant="subtitle1" fontWeight={700}>
-          FleetFlow
+          TransitOps
         </Typography>
       </Toolbar>
       <Toolbar sx={{ display: { xs: "none", sm: "flex" } }} />
@@ -183,7 +183,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onClose }) => {
           mb: 2,
           p: 2,
           borderRadius: 3,
-          background: "linear-gradient(135deg, #f6f7fb 0%, #eef0fb 100%)",
+          background: "linear-gradient(135deg, #F4F6F8 0%, #E9EDF1 100%)",
           border: "1px solid",
           borderColor: "divider",
         }}

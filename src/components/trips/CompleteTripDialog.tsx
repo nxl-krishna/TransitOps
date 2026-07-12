@@ -103,7 +103,7 @@ export default function CompleteTripDialog({
     <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
       <DialogTitle
         sx={{
-          background: "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)",
+          background: "linear-gradient(135deg, #15803D 0%, #14532D 100%)",
           color: "white",
           fontWeight: 600,
         }}

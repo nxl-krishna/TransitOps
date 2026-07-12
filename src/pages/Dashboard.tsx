@@ -19,6 +19,7 @@ import { fetchFuelLogs } from "../store/slices/fuelLogsSlice";
 import { fetchExpenses } from "../store/slices/expensesSlice";
 import KPICard from "../components/dashboard/KPICard";
 import PageHeader from "../components/common/PageHeader";
+import { BRAND_GRADIENT } from "../theme";
 import {
   calculateDashboardKPIs,
   getAvailableDriversCount,
@@ -97,7 +98,7 @@ const Dashboard: React.FC = () => {
             title="Active Fleet"
             value={kpis.activeFleetCount}
             icon={DirectionsCar}
-            color="#667eea"
+            color="#14213D"
             loading={loading}
             subtitle={`${availableVehicles} available`}
           />
@@ -108,7 +109,7 @@ const Dashboard: React.FC = () => {
             title="Maintenance Alerts"
             value={kpis.maintenanceAlerts}
             icon={Build}
-            color="#f59e0b"
+            color="#B45309"
             loading={loading}
             subtitle="Requires attention"
           />
@@ -119,7 +120,7 @@ const Dashboard: React.FC = () => {
             title="Utilization Rate"
             value={`${kpis.utilizationRate}%`}
             icon={TrendingUp}
-            color="#10b981"
+            color="#15803D"
             loading={loading}
             subtitle="Fleet in use"
           />
@@ -130,7 +131,7 @@ const Dashboard: React.FC = () => {
             title="Active Trips"
             value={kpis.pendingCargo}
             icon={LocalShipping}
-            color="#8b5cf6"
+            color="#0D9488"
             loading={loading}
             subtitle="In progress"
           />
@@ -393,7 +394,7 @@ const Dashboard: React.FC = () => {
           sx={{
             p: 4,
             borderRadius: 3,
-            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            background: BRAND_GRADIENT,
             color: "white",
             position: "relative",
             overflow: "hidden",

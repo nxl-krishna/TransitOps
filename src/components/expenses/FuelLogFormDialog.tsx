@@ -160,7 +160,7 @@ export default function FuelLogFormDialog({
     <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
       <DialogTitle
         sx={{
-          background: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
+          background: "linear-gradient(135deg, #0D9488 0%, #0F766E 100%)",
           color: "white",
           fontWeight: 600,
         }}

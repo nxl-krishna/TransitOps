@@ -228,7 +228,7 @@ export default function Analytics() {
             value={`₹${totalRevenue.toLocaleString()}`}
             subtitle={`${completedTrips} completed trips`}
             icon={MoneyIcon}
-            color="#10b981"
+            color="#15803D"
             trend="up"
           />
         </Grid>
@@ -239,7 +239,7 @@ export default function Analytics() {
             value={`₹${totalExpenses.toLocaleString()}`}
             subtitle={`${fuelLogs.length + expenses.length} transactions`}
             icon={TrendingDownIcon}
-            color="#ef4444"
+            color="#B91C1C"
           />
         </Grid>
         {/* @ts-expect-error MUI v7 Grid type definition issue */}
@@ -249,7 +249,7 @@ export default function Analytics() {
             value={`₹${profit.toLocaleString()}`}
             subtitle={`${profitMargin}% profit margin`}
             icon={TrendingUpIcon}
-            color={profit >= 0 ? "#10b981" : "#ef4444"}
+            color={profit >= 0 ? "#15803D" : "#B91C1C"}
             trend={profit >= 0 ? "up" : "down"}
           />
         </Grid>
@@ -260,7 +260,7 @@ export default function Analytics() {
             value={`${avgFuelEfficiency.toFixed(1)} km/L`}
             subtitle={`${fuelLogs.length} fuel logs tracked`}
             icon={FuelIcon}
-            color="#3b82f6"
+            color="#0369A1"
           />
         </Grid>
       </Grid>
