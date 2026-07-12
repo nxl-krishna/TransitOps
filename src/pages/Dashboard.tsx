@@ -92,19 +92,17 @@ const Dashboard: React.FC = () => {
 
       {/* Main KPI Cards */}
       <Grid container spacing={3} sx={{ mb: 4 }}>
-        {/* @ts-expect-error MUI v7 Grid type definition issue */}
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <KPICard
             title="Active Fleet"
             value={kpis.activeFleetCount}
             icon={DirectionsCar}
-            color="#14213D"
+            color="#0F172A"
             loading={loading}
             subtitle={`${availableVehicles} available`}
           />
         </Grid>
-        {/* @ts-expect-error MUI v7 Grid type definition issue */}
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <KPICard
             title="Maintenance Alerts"
             value={kpis.maintenanceAlerts}
@@ -114,8 +112,7 @@ const Dashboard: React.FC = () => {
             subtitle="Requires attention"
           />
         </Grid>
-        {/* @ts-expect-error MUI v7 Grid type definition issue */}
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <KPICard
             title="Utilization Rate"
             value={`${kpis.utilizationRate}%`}
@@ -125,8 +122,7 @@ const Dashboard: React.FC = () => {
             subtitle="Fleet in use"
           />
         </Grid>
-        {/* @ts-expect-error MUI v7 Grid type definition issue */}
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <KPICard
             title="Active Trips"
             value={kpis.pendingCargo}
@@ -140,8 +136,7 @@ const Dashboard: React.FC = () => {
 
       {/* Additional Stats */}
       <Grid container spacing={3} sx={{ mb: 4 }}>
-        {/* @ts-expect-error MUI v7 Grid type definition issue */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Paper
             elevation={0}
             sx={{
@@ -177,8 +172,7 @@ const Dashboard: React.FC = () => {
               </Typography>
             </Box>
             <Grid container spacing={3}>
-              {/* @ts-expect-error MUI v7 Grid type definition issue */}
-              <Grid item xs={6}>
+              <Grid size={{ xs: 6 }}>
                 <Box
                   sx={{
                     textAlign: "center",
@@ -203,14 +197,13 @@ const Dashboard: React.FC = () => {
                   </Typography>
                 </Box>
               </Grid>
-              {/* @ts-expect-error MUI v7 Grid type definition issue */}
-              <Grid item xs={6}>
+              <Grid size={{ xs: 6 }}>
                 <Box
                   sx={{
                     textAlign: "center",
                     p: 2,
                     borderRadius: 2,
-                    bgcolor: "success.50",
+                    bgcolor: "success.lighter",
                   }}
                 >
                   <Typography
@@ -233,8 +226,7 @@ const Dashboard: React.FC = () => {
           </Paper>
         </Grid>
 
-        {/* @ts-expect-error MUI v7 Grid type definition issue */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Paper
             elevation={0}
             sx={{
@@ -270,8 +262,7 @@ const Dashboard: React.FC = () => {
               </Typography>
             </Box>
             <Grid container spacing={2}>
-              {/* @ts-expect-error MUI v7 Grid type definition issue */}
-              <Grid item xs={4}>
+              <Grid size={{ xs: 4 }}>
                 <Box
                   sx={{
                     textAlign: "center",
@@ -296,14 +287,13 @@ const Dashboard: React.FC = () => {
                   </Typography>
                 </Box>
               </Grid>
-              {/* @ts-expect-error MUI v7 Grid type definition issue */}
-              <Grid item xs={4}>
+              <Grid size={{ xs: 4 }}>
                 <Box
                   sx={{
                     textAlign: "center",
                     p: 2,
                     borderRadius: 2,
-                    bgcolor: "info.50",
+                    bgcolor: "info.lighter",
                   }}
                 >
                   <Typography
@@ -322,14 +312,13 @@ const Dashboard: React.FC = () => {
                   </Typography>
                 </Box>
               </Grid>
-              {/* @ts-expect-error MUI v7 Grid type definition issue */}
-              <Grid item xs={4}>
+              <Grid size={{ xs: 4 }}>
                 <Box
                   sx={{
                     textAlign: "center",
                     p: 2,
                     borderRadius: 2,
-                    bgcolor: "warning.50",
+                    bgcolor: "warning.lighter",
                   }}
                 >
                   <Typography
@@ -430,8 +419,7 @@ const Dashboard: React.FC = () => {
             spacing={3}
             sx={{ mt: 2, position: "relative", zIndex: 1 }}
           >
-            {/* @ts-expect-error MUI v7 Grid type definition issue */}
-            <Grid item xs={12} sm={4}>
+            <Grid size={{ xs: 12, sm: 4 }}>
               <Box
                 sx={{
                   textAlign: "center",
@@ -451,8 +439,7 @@ const Dashboard: React.FC = () => {
                 </Typography>
               </Box>
             </Grid>
-            {/* @ts-expect-error MUI v7 Grid type definition issue */}
-            <Grid item xs={12} sm={4}>
+            <Grid size={{ xs: 12, sm: 4 }}>
               <Box
                 sx={{
                   textAlign: "center",
@@ -472,8 +459,7 @@ const Dashboard: React.FC = () => {
                 </Typography>
               </Box>
             </Grid>
-            {/* @ts-expect-error MUI v7 Grid type definition issue */}
-            <Grid item xs={12} sm={4}>
+            <Grid size={{ xs: 12, sm: 4 }}>
               <Box
                 sx={{
                   textAlign: "center",

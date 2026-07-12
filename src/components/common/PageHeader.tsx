@@ -27,11 +27,11 @@ const PageHeader: React.FC<PageHeaderProps> = ({
         mb: 4,
       }}
     >
-      <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+      <Box sx={{ display: "flex", alignItems: "center", gap: { xs: 1.5, sm: 2 }, minWidth: 0 }}>
         <Box
           sx={{
-            width: 52,
-            height: 52,
+            width: { xs: 40, sm: 52 },
+            height: { xs: 40, sm: 52 },
             borderRadius: 3,
             background: BRAND_GRADIENT,
             display: "flex",
@@ -41,9 +41,9 @@ const PageHeader: React.FC<PageHeaderProps> = ({
             flexShrink: 0,
           }}
         >
-          <Icon sx={{ color: "white", fontSize: 28 }} />
+          <Icon sx={{ color: "white", fontSize: { xs: 20, sm: 28 } }} />
         </Box>
-        <Box>
+        <Box sx={{ minWidth: 0 }}>
           <Typography
             variant="h4"
             sx={{
@@ -53,6 +53,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               lineHeight: 1.2,
+              fontSize: { xs: "1.5rem", sm: "1.75rem", md: "2.125rem" },
             }}
           >
             {title}
@@ -61,7 +62,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
             <Typography
               variant="body2"
               color="text.secondary"
-              sx={{ mt: 0.25 }}
+              sx={{ mt: 0.25, wordBreak: "break-word" }}
             >
               {subtitle}
             </Typography>

@@ -4,8 +4,6 @@ import {
   Typography,
   Paper,
   Grid,
-  Card,
-  CardContent,
   LinearProgress,
   Table,
   TableBody,
@@ -24,8 +22,10 @@ import {
   Build as MaintenanceIcon,
   Assessment as AnalyticsIcon,
   CurrencyRupee as MoneyIcon,
+  Receipt as ReceiptIcon,
   Speed as SpeedIcon,
 } from "@mui/icons-material";
+import type { SvgIconComponent } from "@mui/icons-material";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { fetchVehicles } from "../store/slices/vehiclesSlice";
 import { fetchDrivers } from "../store/slices/driversSlice";
@@ -34,6 +34,7 @@ import { fetchMaintenance } from "../store/slices/maintenanceSlice";
 import { fetchFuelLogs } from "../store/slices/fuelLogsSlice";
 import { fetchExpenses } from "../store/slices/expensesSlice";
 import PageHeader from "../components/common/PageHeader";
+import KPICard from "../components/dashboard/KPICard";
 import {
   calculateTotalRevenue,
   calculateTotalExpenses,
@@ -106,72 +107,35 @@ export default function Analytics() {
     (trip) => trip.status === "completed",
   ).length;
 
-  // Helper component for KPI cards
-  const KPICard = ({
-    title,
-    value,
-    subtitle,
+  // Helper component for section card headers (icon badge + title)
+  const SectionHeader = ({
     icon: Icon,
     color,
-    trend,
+    title,
   }: {
-    title: string;
-    value: string | number;
-    subtitle?: string;
-    icon: any;
+    icon: SvgIconComponent;
     color: string;
-    trend?: "up" | "down";
+    title: string;
   }) => (
-    <Card
-      sx={{
-        height: "100%",
-        background: `linear-gradient(135deg, ${color}15 0%, ${color}05 100%)`,
-        border: `1px solid ${color}40`,
-        boxShadow: "0 4px 12px rgba(0,0,0,0.05)",
-        transition: "transform 0.25s ease, box-shadow 0.25s ease",
-        "&:hover": {
-          transform: "translateY(-4px)",
-          boxShadow: `0 12px 24px ${color}30`,
-        },
-      }}
-    >
-      <CardContent>
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            mb: 2,
-          }}
-        >
-          <Icon sx={{ fontSize: 40, color }} />
-          {trend && (
-            <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-              {trend === "up" ? (
-                <TrendingUpIcon sx={{ color: "success.main" }} />
-              ) : (
-                <TrendingDownIcon sx={{ color: "error.main" }} />
-              )}
-            </Box>
-          )}
-        </Box>
-        <Typography variant="h4" fontWeight={700} color={color} gutterBottom>
-          {value}
-        </Typography>
-        <Typography variant="body2" color="text.secondary" fontWeight={600}>
-          {title}
-        </Typography>
-        {subtitle && (
-          <Typography
-            variant="caption"
-            color="text.secondary"
-            sx={{ mt: 0.5, display: "block" }}
-          >
-            {subtitle}
-          </Typography>
-        )}
-      </CardContent>
-    </Card>
+    <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 3 }}>
+      <Box
+        sx={{
+          width: 36,
+          height: 36,
+          borderRadius: 2,
+          bgcolor: color,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          flexShrink: 0,
+        }}
+      >
+        <Icon sx={{ color: "white", fontSize: 20 }} />
+      </Box>
+      <Typography variant="h6" fontWeight={600}>
+        {title}
+      </Typography>
+    </Box>
   );
 
   // Helper component for progress bars
@@ -211,6 +175,19 @@ export default function Analytics() {
     );
   };
 
+  const cardSx = {
+    p: 3,
+    height: "100%",
+    borderRadius: 3,
+    border: "1px solid",
+    borderColor: "divider",
+    boxShadow: "none",
+    transition: "box-shadow 0.25s ease, transform 0.25s ease",
+    "&:hover": {
+      boxShadow: "0 8px 24px rgba(15, 23, 42, 0.08)",
+    },
+  } as const;
+
   return (
     <Box>
       <PageHeader
@@ -221,8 +198,7 @@ export default function Analytics() {
 
       {/* KPI Cards */}
       <Grid container spacing={3} sx={{ mb: 4 }}>
-        {/* @ts-expect-error MUI v7 Grid type definition issue */}
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <KPICard
             title="Total Revenue"
             value={`₹${totalRevenue.toLocaleString()}`}
@@ -232,29 +208,26 @@ export default function Analytics() {
             trend="up"
           />
         </Grid>
-        {/* @ts-expect-error MUI v7 Grid type definition issue */}
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <KPICard
             title="Total Expenses"
             value={`₹${totalExpenses.toLocaleString()}`}
             subtitle={`${fuelLogs.length + expenses.length} transactions`}
-            icon={TrendingDownIcon}
-            color="#B91C1C"
+            icon={ReceiptIcon}
+            color="#DC2626"
           />
         </Grid>
-        {/* @ts-expect-error MUI v7 Grid type definition issue */}
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <KPICard
             title="Net Profit"
             value={`₹${profit.toLocaleString()}`}
             subtitle={`${profitMargin}% profit margin`}
-            icon={TrendingUpIcon}
-            color={profit >= 0 ? "#15803D" : "#B91C1C"}
+            icon={profit >= 0 ? TrendingUpIcon : TrendingDownIcon}
+            color={profit >= 0 ? "#15803D" : "#DC2626"}
             trend={profit >= 0 ? "up" : "down"}
           />
         </Grid>
-        {/* @ts-expect-error MUI v7 Grid type definition issue */}
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <KPICard
             title="Avg Fuel Efficiency"
             value={`${avgFuelEfficiency.toFixed(1)} km/L`}
@@ -265,19 +238,11 @@ export default function Analytics() {
         </Grid>
       </Grid>
 
-      {/* Two Column Layout */}
-      <Grid container spacing={3}>
-        {/* Left Column */}
-        {/* @ts-expect-error MUI v7 Grid type definition issue */}
-        <Grid item xs={12} md={6}>
-          {/* Vehicle Utilization */}
-          <Paper sx={{ p: 3, mb: 3, boxShadow: "0 4px 20px rgba(0,0,0,0.08)" }}>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 3 }}>
-              <TruckIcon sx={{ color: "primary.main" }} />
-              <Typography variant="h6" fontWeight={600}>
-                Vehicle Utilization
-              </Typography>
-            </Box>
+      {/* Row 1: Vehicle Utilization | Top Vehicles by Revenue */}
+      <Grid container spacing={3} alignItems="stretch" sx={{ mb: 3 }}>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <Paper elevation={0} sx={cardSx}>
+            <SectionHeader icon={TruckIcon} color="#0F172A" title="Vehicle Utilization" />
             {vehicleUtilization.length === 0 ? (
               <Typography color="text.secondary" align="center" sx={{ py: 4 }}>
                 No vehicle data available
@@ -300,131 +265,11 @@ export default function Analytics() {
               ))
             )}
           </Paper>
-
-          {/* Fuel Efficiency */}
-          <Paper sx={{ p: 3, mb: 3, boxShadow: "0 4px 20px rgba(0,0,0,0.08)" }}>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 3 }}>
-              <SpeedIcon sx={{ color: "info.main" }} />
-              <Typography variant="h6" fontWeight={600}>
-                Fuel Efficiency by Vehicle
-              </Typography>
-            </Box>
-            <TableContainer>
-              <Table size="small">
-                <TableHead>
-                  <TableRow sx={{ bgcolor: "grey.50" }}>
-                    <TableCell sx={{ fontWeight: 600 }}>Vehicle</TableCell>
-                    <TableCell align="right" sx={{ fontWeight: 600 }}>
-                      km/L
-                    </TableCell>
-                    <TableCell align="right" sx={{ fontWeight: 600 }}>
-                      Fuel Cost
-                    </TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {fuelEfficiency.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={3} align="center" sx={{ py: 4 }}>
-                        <Typography color="text.secondary">
-                          No fuel data available
-                        </Typography>
-                      </TableCell>
-                    </TableRow>
-                  ) : (
-                    fuelEfficiency.map((vehicle) => (
-                      <TableRow key={vehicle.vehicleId} hover>
-                        <TableCell>
-                          <Typography variant="body2" noWrap>
-                            {vehicle.vehicleName}
-                          </Typography>
-                        </TableCell>
-                        <TableCell align="right">
-                          <Chip
-                            label={
-                              vehicle.efficiency > 0
-                                ? `${vehicle.efficiency} km/L`
-                                : "N/A"
-                            }
-                            size="small"
-                            color={
-                              vehicle.efficiency >= 10
-                                ? "success"
-                                : vehicle.efficiency >= 7
-                                  ? "primary"
-                                  : "warning"
-                            }
-                          />
-                        </TableCell>
-                        <TableCell align="right">
-                          <Typography variant="body2">
-                            ₹{vehicle.totalFuelCost.toLocaleString()}
-                          </Typography>
-                        </TableCell>
-                      </TableRow>
-                    ))
-                  )}
-                </TableBody>
-              </Table>
-            </TableContainer>
-          </Paper>
-
-          {/* Expense Breakdown */}
-          <Paper sx={{ p: 3, boxShadow: "0 4px 20px rgba(0,0,0,0.08)" }}>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 3 }}>
-              <MoneyIcon sx={{ color: "secondary.main" }} />
-              <Typography variant="h6" fontWeight={600}>
-                Expense Breakdown
-              </Typography>
-            </Box>
-            {expenseBreakdown.length === 0 ? (
-              <Typography color="text.secondary" align="center" sx={{ py: 4 }}>
-                No expense data available
-              </Typography>
-            ) : (
-              expenseBreakdown.map((expense) => (
-                <Box key={expense.category} sx={{ mb: 2 }}>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      mb: 0.5,
-                    }}
-                  >
-                    <Typography variant="body2" fontWeight={600}>
-                      {expense.category}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      ₹{expense.amount.toLocaleString()} ({expense.percentage}%)
-                    </Typography>
-                  </Box>
-                  <LinearProgress
-                    variant="determinate"
-                    value={expense.percentage}
-                    color="secondary"
-                    sx={{
-                      height: 8,
-                      borderRadius: 4,
-                      bgcolor: "grey.200",
-                    }}
-                  />
-                </Box>
-              ))
-            )}
-          </Paper>
         </Grid>
 
-        {/* Right Column */}
-        {/* @ts-expect-error MUI v7 Grid type definition issue */}
-        <Grid item xs={12} md={6}>
-          {/* Top Vehicles by Revenue */}
-          <Paper sx={{ p: 3, mb: 3, boxShadow: "0 4px 20px rgba(0,0,0,0.08)" }}>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 3 }}>
-              <TrendingUpIcon sx={{ color: "success.main" }} />
-              <Typography variant="h6" fontWeight={600}>
-                Top Vehicles by Revenue
-              </Typography>
-            </Box>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <Paper elevation={0} sx={cardSx}>
+            <SectionHeader icon={TrendingUpIcon} color="#15803D" title="Top Vehicles by Revenue" />
             <TableContainer>
               <Table size="small">
                 <TableHead>
@@ -484,15 +329,78 @@ export default function Analytics() {
               </Table>
             </TableContainer>
           </Paper>
+        </Grid>
+      </Grid>
 
-          {/* Maintenance Statistics */}
-          <Paper sx={{ p: 3, mb: 3, boxShadow: "0 4px 20px rgba(0,0,0,0.08)" }}>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 3 }}>
-              <MaintenanceIcon sx={{ color: "warning.main" }} />
-              <Typography variant="h6" fontWeight={600}>
-                Maintenance Overview
-              </Typography>
-            </Box>
+      {/* Row 2: Fuel Efficiency | Maintenance Overview */}
+      <Grid container spacing={3} alignItems="stretch" sx={{ mb: 3 }}>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <Paper elevation={0} sx={cardSx}>
+            <SectionHeader icon={SpeedIcon} color="#0369A1" title="Fuel Efficiency by Vehicle" />
+            <TableContainer>
+              <Table size="small">
+                <TableHead>
+                  <TableRow sx={{ bgcolor: "grey.50" }}>
+                    <TableCell sx={{ fontWeight: 600 }}>Vehicle</TableCell>
+                    <TableCell align="right" sx={{ fontWeight: 600 }}>
+                      km/L
+                    </TableCell>
+                    <TableCell align="right" sx={{ fontWeight: 600 }}>
+                      Fuel Cost
+                    </TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {fuelEfficiency.length === 0 ? (
+                    <TableRow>
+                      <TableCell colSpan={3} align="center" sx={{ py: 4 }}>
+                        <Typography color="text.secondary">
+                          No fuel data available
+                        </Typography>
+                      </TableCell>
+                    </TableRow>
+                  ) : (
+                    fuelEfficiency.map((vehicle) => (
+                      <TableRow key={vehicle.vehicleId} hover>
+                        <TableCell>
+                          <Typography variant="body2" noWrap>
+                            {vehicle.vehicleName}
+                          </Typography>
+                        </TableCell>
+                        <TableCell align="right">
+                          <Chip
+                            label={
+                              vehicle.efficiency > 0
+                                ? `${vehicle.efficiency} km/L`
+                                : "N/A"
+                            }
+                            size="small"
+                            color={
+                              vehicle.efficiency >= 10
+                                ? "success"
+                                : vehicle.efficiency >= 7
+                                  ? "primary"
+                                  : "warning"
+                            }
+                          />
+                        </TableCell>
+                        <TableCell align="right">
+                          <Typography variant="body2">
+                            ₹{vehicle.totalFuelCost.toLocaleString()}
+                          </Typography>
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  )}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          </Paper>
+        </Grid>
+
+        <Grid size={{ xs: 12, md: 6 }}>
+          <Paper elevation={0} sx={cardSx}>
+            <SectionHeader icon={MaintenanceIcon} color="#B45309" title="Maintenance Overview" />
             <Box
               sx={{ mb: 3, p: 2, bgcolor: "warning.lighter", borderRadius: 2 }}
             >
@@ -559,15 +467,54 @@ export default function Analytics() {
               </Table>
             </TableContainer>
           </Paper>
+        </Grid>
+      </Grid>
 
-          {/* Cost Per Kilometer */}
-          <Paper sx={{ p: 3, boxShadow: "0 4px 20px rgba(0,0,0,0.08)" }}>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 3 }}>
-              <SpeedIcon sx={{ color: "error.main" }} />
-              <Typography variant="h6" fontWeight={600}>
-                Cost Per Kilometer
+      {/* Row 3: Expense Breakdown | Cost Per Kilometer */}
+      <Grid container spacing={3} alignItems="stretch">
+        <Grid size={{ xs: 12, md: 6 }}>
+          <Paper elevation={0} sx={cardSx}>
+            <SectionHeader icon={MoneyIcon} color="#0369A1" title="Expense Breakdown" />
+            {expenseBreakdown.length === 0 ? (
+              <Typography color="text.secondary" align="center" sx={{ py: 4 }}>
+                No expense data available
               </Typography>
-            </Box>
+            ) : (
+              expenseBreakdown.map((expense) => (
+                <Box key={expense.category} sx={{ mb: 2 }}>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      mb: 0.5,
+                    }}
+                  >
+                    <Typography variant="body2" fontWeight={600}>
+                      {expense.category}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      ₹{expense.amount.toLocaleString()} ({expense.percentage}%)
+                    </Typography>
+                  </Box>
+                  <LinearProgress
+                    variant="determinate"
+                    value={expense.percentage}
+                    color="secondary"
+                    sx={{
+                      height: 8,
+                      borderRadius: 4,
+                      bgcolor: "grey.200",
+                    }}
+                  />
+                </Box>
+              ))
+            )}
+          </Paper>
+        </Grid>
+
+        <Grid size={{ xs: 12, md: 6 }}>
+          <Paper elevation={0} sx={cardSx}>
+            <SectionHeader icon={SpeedIcon} color="#DC2626" title="Cost Per Kilometer" />
             <TableContainer>
               <Table size="small">
                 <TableHead>

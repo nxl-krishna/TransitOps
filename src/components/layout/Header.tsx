@@ -61,7 +61,7 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
           color="inherit"
           edge="start"
           onClick={onMenuClick}
-          sx={{ mr: 2, display: { sm: "none" } }}
+          sx={{ mr: { xs: 1, sm: 2 }, display: { sm: "none" } }}
         >
           <MenuIcon />
         </IconButton>
@@ -71,15 +71,16 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            width: 40,
-            height: 40,
+            width: { xs: 32, sm: 40 },
+            height: { xs: 32, sm: 40 },
             borderRadius: 2.5,
             bgcolor: "rgba(255,255,255,0.18)",
-            mr: 1.5,
+            mr: { xs: 1, sm: 1.5 },
+            flexShrink: 0,
             backdropFilter: "blur(8px)",
           }}
         >
-          <LocalShipping sx={{ fontSize: 22 }} />
+          <LocalShipping sx={{ fontSize: { xs: 18, sm: 22 } }} />
         </Box>
         <Typography
           variant="h5"
@@ -87,15 +88,17 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
           component="div"
           sx={{
             flexGrow: 0,
-            mr: 4,
+            mr: { xs: 1.5, sm: 4 },
             fontWeight: 700,
             letterSpacing: "-0.5px",
+            fontSize: { xs: "1.1rem", sm: "1.5rem" },
+            minWidth: 0,
           }}
         >
           TransitOps
         </Typography>
 
-        <Box sx={{ flexGrow: 1 }} />
+        <Box sx={{ flexGrow: 1, minWidth: 8 }} />
 
         <Box
           onClick={handleMenuOpen}
@@ -128,9 +131,10 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
           >
             {user?.email.charAt(0).toUpperCase()}
           </Avatar>
-          <Box sx={{ display: { xs: "none", sm: "block" } }}>
+          <Box sx={{ display: { xs: "none", sm: "block" }, minWidth: 0, maxWidth: 220 }}>
             <Typography
               variant="body2"
+              noWrap
               sx={{ fontWeight: 600, fontSize: "0.85rem", lineHeight: 1.3 }}
             >
               {user?.email}
@@ -175,7 +179,7 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
               sx={{
                 mt: 0.75,
                 textTransform: "capitalize",
-                bgcolor: "primary.50",
+                bgcolor: "primary.lighter",
                 color: "primary.main",
                 fontWeight: 600,
               }}

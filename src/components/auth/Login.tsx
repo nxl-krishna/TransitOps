@@ -241,7 +241,7 @@ const Login: React.FC = () => {
           alignItems: "center",
           justifyContent: "center",
           p: 3,
-          bgcolor: "#F4F6F8",
+          bgcolor: "#F8FAFC",
         }}
       >
         <Box

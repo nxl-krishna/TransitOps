@@ -13,7 +13,7 @@ const MainLayout: React.FC = () => {
   };
 
   return (
-    <Box sx={{ display: "flex", height: "100vh", overflow: "hidden" }}>
+    <Box sx={{ display: "flex", height: "100dvh", overflow: "hidden" }}>
       <Header onMenuClick={handleDrawerToggle} />
       <Sidebar mobileOpen={mobileOpen} onClose={handleDrawerToggle} />
 
@@ -21,11 +21,12 @@ const MainLayout: React.FC = () => {
         component="main"
         sx={{
           flexGrow: 1,
-          p: 3,
+          p: { xs: 2, sm: 3 },
           width: { sm: `calc(100% - 240px)` },
-          height: "100vh",
+          height: "100dvh",
           backgroundColor: "background.default",
           overflowY: "auto",
+          overflowX: "hidden",
         }}
       >
         <Toolbar />

@@ -204,7 +204,7 @@ const VehicleRegistry: React.FC = () => {
         sx={{
           boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
           borderRadius: 2,
-          overflow: "hidden",
+          overflowX: "auto",
         }}
       >
         <Table>
@@ -293,7 +293,7 @@ const VehicleRegistry: React.FC = () => {
                         sx={{
                           color: "primary.main",
                           "&:hover": {
-                            bgcolor: "primary.50",
+                            bgcolor: "primary.lighter",
                           },
                         }}
                       >
@@ -308,7 +308,7 @@ const VehicleRegistry: React.FC = () => {
                           color: "error.main",
                           ml: 1,
                           "&:hover": {
-                            bgcolor: "error.50",
+                            bgcolor: "error.lighter",
                           },
                         }}
                       >

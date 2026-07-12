@@ -1,55 +1,74 @@
 import { createTheme } from "@mui/material/styles";
 
-// "Fleet command" palette: deep navy + steel teal.
+// The codebase references `<color>.lighter` (e.g. "success.lighter") as soft
+// tint backgrounds throughout — augment MUI's palette types so those tokens
+// actually exist instead of silently resolving to no background.
+declare module "@mui/material/styles" {
+  interface PaletteColor {
+    lighter?: string;
+  }
+  interface SimplePaletteColorOptions {
+    lighter?: string;
+  }
+}
+
+// "Trust & Authority" palette generated via the ui-ux-pro-max design-system
+// engine for a fleet/logistics operations console (enterprise B2B category).
 // Deliberately avoids the purple/pink "AI SaaS" gradient cliché in favor of an
-// authoritative, industrial look suited to a logistics operations console.
-export const BRAND_GRADIENT = "linear-gradient(135deg, #14213D 0%, #1B2F52 100%)";
+// authoritative navy + steel-blue system with a teal highlight for variety.
+export const BRAND_GRADIENT = "linear-gradient(135deg, #0F172A 0%, #1E293B 100%)";
 export const BRAND_GRADIENT_SOFT =
-  "linear-gradient(135deg, rgba(20,33,61,0.06) 0%, rgba(13,148,136,0.06) 100%)";
-export const BRAND_SHADOW = "0 8px 20px rgba(20, 33, 61, 0.35)";
+  "linear-gradient(135deg, rgba(15,23,42,0.06) 0%, rgba(3,105,161,0.06) 100%)";
+export const BRAND_SHADOW = "0 8px 20px rgba(15, 23, 42, 0.35)";
 export const ACCENT_COLOR = "#0D9488";
 
 const theme = createTheme({
   palette: {
     mode: "light",
     primary: {
-      main: "#14213D",
-      light: "#2C3E63",
-      dark: "#0B1526",
+      main: "#0F172A",
+      light: "#1E293B",
+      dark: "#020617",
+      lighter: "#E2E8F0",
     },
     secondary: {
-      main: "#0D9488",
-      light: "#2DD4BF",
-      dark: "#0F766E",
+      main: "#0369A1",
+      light: "#0284C7",
+      dark: "#075985",
+      lighter: "#E0F2FE",
     },
     success: {
       main: "#15803D",
       light: "#3FA35E",
       dark: "#0F5C2C",
+      lighter: "#DCFCE7",
     },
     warning: {
       main: "#B45309",
       light: "#D97706",
       dark: "#7C2D12",
+      lighter: "#FEF3C7",
     },
     error: {
-      main: "#B91C1C",
-      light: "#DC2626",
-      dark: "#7F1D1D",
+      main: "#DC2626",
+      light: "#EF4444",
+      dark: "#991B1B",
+      lighter: "#FEE2E2",
     },
     info: {
       main: "#0369A1",
       light: "#0284C7",
       dark: "#075985",
+      lighter: "#E0F2FE",
     },
     background: {
-      default: "#F4F6F8",
+      default: "#F8FAFC",
       paper: "#ffffff",
     },
-    divider: "rgba(15, 23, 42, 0.08)",
+    divider: "#E2E8F0",
   },
   typography: {
-    fontFamily: '"Inter", "Roboto", "Helvetica", "Arial", sans-serif',
+    fontFamily: '"Plus Jakarta Sans", "Inter", "Roboto", "Helvetica", "Arial", sans-serif',
     h4: {
       fontWeight: 700,
       letterSpacing: "-0.5px",
@@ -94,9 +113,9 @@ const theme = createTheme({
   components: {
     MuiCssBaseline: {
       styleOverrides: {
-        body: { backgroundColor: "#F4F6F8" },
+        body: { backgroundColor: "#F8FAFC" },
         "*:focus-visible": {
-          outline: "2px solid #14213D",
+          outline: "2px solid #0F172A",
           outlineOffset: "2px",
         },
       },
@@ -112,10 +131,10 @@ const theme = createTheme({
         },
         containedPrimary: {
           backgroundImage: BRAND_GRADIENT,
-          boxShadow: "0 4px 14px rgba(20, 33, 61, 0.3)",
+          boxShadow: "0 4px 14px rgba(15, 23, 42, 0.3)",
           "&:hover": {
             backgroundImage: BRAND_GRADIENT,
-            boxShadow: "0 10px 24px rgba(20, 33, 61, 0.4)",
+            boxShadow: "0 10px 24px rgba(15, 23, 42, 0.4)",
             transform: "translateY(-2px)",
           },
           "&:active": {

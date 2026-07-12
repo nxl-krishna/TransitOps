@@ -92,7 +92,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onClose }) => {
       <Toolbar sx={{ display: { xs: "none", sm: "flex" } }} />
       <Divider />
 
-      <Box sx={{ px: 2.5, pt: 2.5, pb: 1 }}>
+      <Box sx={{ px: 1.5, pt: 2.5, pb: 1 }}>
         <Typography
           variant="caption"
           sx={{
@@ -158,7 +158,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onClose }) => {
                       borderRadius: 1.5,
                       bgcolor: isActive
                         ? "rgba(255,255,255,0.18)"
-                        : "primary.50",
+                        : "primary.lighter",
                     }}
                   >
                     {item.icon}
@@ -179,13 +179,14 @@ const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onClose }) => {
 
       <Box
         sx={{
-          mx: 2,
-          mb: 2,
+          mx: 1.5,
+          mb: "max(12px, env(safe-area-inset-bottom, 12px))",
           p: 2,
           borderRadius: 3,
-          background: "linear-gradient(135deg, #F4F6F8 0%, #E9EDF1 100%)",
+          background: "linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%)",
           border: "1px solid",
           borderColor: "divider",
+          minWidth: 0,
         }}
       >
         <Typography variant="caption" fontWeight={700} color="text.secondary">
