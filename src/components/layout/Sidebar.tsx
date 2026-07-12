@@ -9,6 +9,7 @@ import {
   Toolbar,
   Divider,
   Box,
+  Typography,
 } from "@mui/material";
 import {
   Dashboard,
@@ -21,6 +22,7 @@ import {
 } from "@mui/icons-material";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAppSelector } from "../../store/hooks";
+import { BRAND_GRADIENT } from "../../theme";
 
 const drawerWidth = 240;
 
@@ -62,10 +64,48 @@ const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onClose }) => {
   };
 
   const drawer = (
-    <Box>
-      <Toolbar />
+    <Box sx={{ display: "flex", flexDirection: "column", height: "100%" }}>
+      <Toolbar
+        sx={{
+          display: { xs: "flex", sm: "none" },
+          alignItems: "center",
+          gap: 1.5,
+        }}
+      >
+        <Box
+          sx={{
+            width: 34,
+            height: 34,
+            borderRadius: 2,
+            background: BRAND_GRADIENT,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <LocalShipping sx={{ color: "white", fontSize: 18 }} />
+        </Box>
+        <Typography variant="subtitle1" fontWeight={700}>
+          FleetFlow
+        </Typography>
+      </Toolbar>
+      <Toolbar sx={{ display: { xs: "none", sm: "flex" } }} />
       <Divider />
-      <List sx={{ px: 1.5, py: 2 }}>
+
+      <Box sx={{ px: 2.5, pt: 2.5, pb: 1 }}>
+        <Typography
+          variant="caption"
+          sx={{
+            color: "text.disabled",
+            fontWeight: 700,
+            letterSpacing: "1px",
+          }}
+        >
+          MENU
+        </Typography>
+      </Box>
+
+      <List sx={{ px: 1.5, py: 0.5, flexGrow: 1 }}>
         {menuItems.map((item) => {
           // Filter menu items based on user role
           if (item.roles && user && !item.roles.includes(user.role)) {
@@ -81,16 +121,15 @@ const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onClose }) => {
                 selected={isActive}
                 sx={{
                   borderRadius: 2,
-                  py: 1.5,
-                  px: 2,
-                  transition: "all 0.2s",
+                  py: 1.25,
+                  px: 1.5,
+                  transition: "all 0.2s ease",
                   "&.Mui-selected": {
-                    background:
-                      "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                    background: BRAND_GRADIENT,
                     color: "white",
+                    boxShadow: "0 8px 16px rgba(102, 126, 234, 0.3)",
                     "&:hover": {
-                      background:
-                        "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                      background: BRAND_GRADIENT,
                     },
                     "& .MuiListItemIcon-root": {
                       color: "white",
@@ -98,17 +137,32 @@ const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onClose }) => {
                   },
                   "&:hover": {
                     bgcolor: isActive ? undefined : "action.hover",
-                    transform: "translateX(4px)",
+                    transform: "translateX(3px)",
                   },
                 }}
               >
                 <ListItemIcon
                   sx={{
                     color: isActive ? "white" : "primary.main",
-                    minWidth: 40,
+                    minWidth: 38,
+                    transition: "color 0.2s ease",
                   }}
                 >
-                  {item.icon}
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      width: 32,
+                      height: 32,
+                      borderRadius: 1.5,
+                      bgcolor: isActive
+                        ? "rgba(255,255,255,0.18)"
+                        : "primary.50",
+                    }}
+                  >
+                    {item.icon}
+                  </Box>
                 </ListItemIcon>
                 <ListItemText
                   primary={item.text}
@@ -122,6 +176,31 @@ const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onClose }) => {
           );
         })}
       </List>
+
+      <Box
+        sx={{
+          mx: 2,
+          mb: 2,
+          p: 2,
+          borderRadius: 3,
+          background: "linear-gradient(135deg, #f6f7fb 0%, #eef0fb 100%)",
+          border: "1px solid",
+          borderColor: "divider",
+        }}
+      >
+        <Typography variant="caption" fontWeight={700} color="text.secondary">
+          Signed in as
+        </Typography>
+        <Typography
+          variant="body2"
+          fontWeight={600}
+          noWrap
+          sx={{ mt: 0.25 }}
+          title={user?.email}
+        >
+          {user?.email}
+        </Typography>
+      </Box>
     </Box>
   );
 

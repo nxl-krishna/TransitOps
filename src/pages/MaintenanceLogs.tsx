@@ -38,6 +38,8 @@ import {
 import { fetchVehicles, updateVehicle } from "../store/slices/vehiclesSlice";
 import MaintenanceFormDialog from "../components/maintenance/MaintenanceFormDialog";
 import DeleteConfirmDialog from "../components/common/DeleteConfirmDialog";
+import PageHeader from "../components/common/PageHeader";
+import { BRAND_GRADIENT_SOFT } from "../theme";
 import type { Maintenance, MaintenanceType, MaintenanceStatus } from "../types";
 
 export default function MaintenanceLogs() {
@@ -291,26 +293,11 @@ export default function MaintenanceLogs() {
 
   return (
     <Box>
-      {/* Header */}
-      <Box sx={{ mb: 4 }}>
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
-          <MaintenanceIcon sx={{ fontSize: 32, color: "primary.main" }} />
-          <Typography
-            variant="h4"
-            fontWeight={700}
-            sx={{
-              background: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
-            Maintenance Logs
-          </Typography>
-        </Box>
-        <Typography variant="body1" color="text.secondary">
-          Track and manage vehicle maintenance records
-        </Typography>
-      </Box>
+      <PageHeader
+        title="Maintenance Logs"
+        subtitle="Track and manage vehicle maintenance records"
+        icon={MaintenanceIcon}
+      />
 
       {error && (
         <Alert severity="error" sx={{ mb: 3 }}>
@@ -320,10 +307,11 @@ export default function MaintenanceLogs() {
 
       {/* Search and Filters */}
       <Paper
+        elevation={0}
         sx={{
           p: 2.5,
           mb: 3,
-          background: "linear-gradient(to right, #fafafa, #ffffff)",
+          background: BRAND_GRADIENT_SOFT,
           border: "1px solid",
           borderColor: "divider",
         }}
@@ -387,13 +375,6 @@ export default function MaintenanceLogs() {
             onClick={() => {
               setSelectedMaintenance(null);
               setFormDialogOpen(true);
-            }}
-            sx={{
-              background: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
-              boxShadow: "0 4px 14px rgba(245, 87, 108, 0.4)",
-              "&:hover": {
-                boxShadow: "0 6px 20px rgba(245, 87, 108, 0.6)",
-              },
             }}
           >
             Add Record

@@ -37,6 +37,8 @@ import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { fetchDrivers, deleteDriver } from "../store/slices/driversSlice";
 import DriverFormDialog from "../components/drivers/DriverFormDialog";
 import DeleteConfirmDialog from "../components/common/DeleteConfirmDialog";
+import PageHeader from "../components/common/PageHeader";
+import { BRAND_GRADIENT_SOFT } from "../theme";
 import { Driver, DriverDutyStatus } from "../types";
 
 const DriverProfiles: React.FC = () => {
@@ -145,31 +147,11 @@ const DriverProfiles: React.FC = () => {
 
   return (
     <Box>
-      {/* Header */}
-      <Box
-        sx={{
-          mb: 4,
-          pb: 2,
-          borderBottom: "2px solid",
-          borderImage: "linear-gradient(90deg, #667eea 0%, #764ba2 100%) 1",
-        }}
-      >
-        <Typography
-          variant="h4"
-          sx={{
-            fontWeight: 700,
-            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            mb: 0.5,
-          }}
-        >
-          Driver Profiles
-        </Typography>
-        <Typography variant="body2" color="text.secondary">
-          Manage your driver workforce
-        </Typography>
-      </Box>
+      <PageHeader
+        title="Driver Profiles"
+        subtitle="Manage your driver workforce"
+        icon={Person}
+      />
 
       {error && (
         <Alert severity="error" sx={{ mb: 3, borderRadius: 2 }}>
@@ -179,11 +161,11 @@ const DriverProfiles: React.FC = () => {
 
       {/* Controls */}
       <Card
+        elevation={0}
         sx={{
           mb: 3,
           p: 3,
-          background:
-            "linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%)",
+          background: BRAND_GRADIENT_SOFT,
           border: "1px solid",
           borderColor: "divider",
         }}
@@ -227,18 +209,7 @@ const DriverProfiles: React.FC = () => {
             </Select>
           </FormControl>
 
-          <Button
-            variant="contained"
-            startIcon={<Add />}
-            onClick={handleAddClick}
-            sx={{
-              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-              boxShadow: "0 4px 15px rgba(102, 126, 234, 0.4)",
-              "&:hover": {
-                boxShadow: "0 6px 20px rgba(102, 126, 234, 0.6)",
-              },
-            }}
-          >
+          <Button variant="contained" startIcon={<Add />} onClick={handleAddClick}>
             Add Driver
           </Button>
         </Box>

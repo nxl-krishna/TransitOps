@@ -1,16 +1,28 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   AppBar,
   Toolbar,
   Typography,
   IconButton,
   Box,
-  Button,
   Avatar,
+  Menu,
+  MenuItem,
+  ListItemIcon,
+  ListItemText,
+  Divider,
+  Chip,
 } from "@mui/material";
-import { Menu as MenuIcon, LocalShipping, Logout } from "@mui/icons-material";
+import {
+  Menu as MenuIcon,
+  LocalShipping,
+  Logout,
+  KeyboardArrowDown,
+  Person,
+} from "@mui/icons-material";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { logoutUser } from "../../store/slices/authSlice";
+import { BRAND_GRADIENT } from "../../theme";
 
 interface HeaderProps {
   onMenuClick: () => void;
@@ -19,8 +31,19 @@ interface HeaderProps {
 const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
   const dispatch = useAppDispatch();
   const { user } = useAppSelector((state) => state.auth);
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const menuOpen = Boolean(anchorEl);
+
+  const handleMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleMenuClose = () => {
+    setAnchorEl(null);
+  };
 
   const handleLogout = () => {
+    handleMenuClose();
     dispatch(logoutUser());
   };
 
@@ -29,8 +52,8 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
       position="fixed"
       sx={{
         zIndex: (theme) => theme.zIndex.drawer + 1,
-        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-        boxShadow: "0 4px 20px rgba(102, 126, 234, 0.3)",
+        background: BRAND_GRADIENT,
+        boxShadow: "0 4px 24px rgba(102, 126, 234, 0.35)",
       }}
     >
       <Toolbar sx={{ py: 0.5 }}>
@@ -43,7 +66,21 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
           <MenuIcon />
         </IconButton>
 
-        <LocalShipping sx={{ mr: 1.5, fontSize: 32 }} />
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: 40,
+            height: 40,
+            borderRadius: 2.5,
+            bgcolor: "rgba(255,255,255,0.18)",
+            mr: 1.5,
+            backdropFilter: "blur(8px)",
+          }}
+        >
+          <LocalShipping sx={{ fontSize: 22 }} />
+        </Box>
         <Typography
           variant="h5"
           noWrap
@@ -60,67 +97,98 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
 
         <Box sx={{ flexGrow: 1 }} />
 
-        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-          <Box
+        <Box
+          onClick={handleMenuOpen}
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 1.25,
+            bgcolor: "rgba(255,255,255,0.15)",
+            borderRadius: 3,
+            pl: 1,
+            pr: 1.5,
+            py: 0.5,
+            cursor: "pointer",
+            backdropFilter: "blur(10px)",
+            transition: "background-color 0.2s ease",
+            "&:hover": {
+              bgcolor: "rgba(255,255,255,0.25)",
+            },
+          }}
+        >
+          <Avatar
             sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: 1.5,
-              bgcolor: "rgba(255,255,255,0.15)",
-              borderRadius: 3,
-              px: 2,
-              py: 0.75,
-              backdropFilter: "blur(10px)",
+              width: 34,
+              height: 34,
+              bgcolor: "white",
+              color: "primary.main",
+              fontWeight: 700,
+              fontSize: "0.95rem",
             }}
           >
-            <Avatar
+            {user?.email.charAt(0).toUpperCase()}
+          </Avatar>
+          <Box sx={{ display: { xs: "none", sm: "block" } }}>
+            <Typography
+              variant="body2"
+              sx={{ fontWeight: 600, fontSize: "0.85rem", lineHeight: 1.3 }}
+            >
+              {user?.email}
+            </Typography>
+            <Typography
+              variant="caption"
               sx={{
-                width: 36,
-                height: 36,
-                bgcolor: "white",
-                color: "primary.main",
-                fontWeight: 700,
+                textTransform: "capitalize",
+                opacity: 0.85,
+                fontSize: "0.7rem",
               }}
             >
-              {user?.email.charAt(0).toUpperCase()}
-            </Avatar>
-            <Box sx={{ display: { xs: "none", sm: "block" } }}>
-              <Typography
-                variant="body2"
-                sx={{ fontWeight: 600, fontSize: "0.875rem" }}
-              >
-                {user?.email}
-              </Typography>
-              <Typography
-                variant="caption"
-                sx={{
-                  textTransform: "capitalize",
-                  opacity: 0.9,
-                  fontSize: "0.75rem",
-                }}
-              >
-                {user?.role}
-              </Typography>
-            </Box>
+              {user?.role}
+            </Typography>
           </Box>
-
-          <Button
-            color="inherit"
-            startIcon={<Logout />}
-            onClick={handleLogout}
-            size="small"
+          <KeyboardArrowDown
             sx={{
-              bgcolor: "rgba(255,255,255,0.2)",
-              borderRadius: 2,
-              px: 2,
-              "&:hover": {
-                bgcolor: "rgba(255,255,255,0.3)",
-              },
+              fontSize: 20,
+              opacity: 0.85,
+              transition: "transform 0.2s ease",
+              transform: menuOpen ? "rotate(180deg)" : "rotate(0deg)",
             }}
-          >
-            Logout
-          </Button>
+          />
         </Box>
+
+        <Menu
+          anchorEl={anchorEl}
+          open={menuOpen}
+          onClose={handleMenuClose}
+          transformOrigin={{ horizontal: "right", vertical: "top" }}
+          anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
+          slotProps={{ paper: { sx: { mt: 1, minWidth: 240 } } }}
+        >
+          <Box sx={{ px: 2, py: 1.5 }}>
+            <Typography variant="subtitle2" fontWeight={700} noWrap>
+              {user?.email}
+            </Typography>
+            <Chip
+              icon={<Person sx={{ fontSize: 14 }} />}
+              label={user?.role}
+              size="small"
+              sx={{
+                mt: 0.75,
+                textTransform: "capitalize",
+                bgcolor: "primary.50",
+                color: "primary.main",
+                fontWeight: 600,
+              }}
+            />
+          </Box>
+          <Divider />
+          <MenuItem onClick={handleLogout} sx={{ py: 1.25, color: "error.main" }}>
+            <ListItemIcon sx={{ color: "error.main" }}>
+              <Logout fontSize="small" />
+            </ListItemIcon>
+            <ListItemText primary="Logout" />
+          </MenuItem>
+        </Menu>
       </Toolbar>
     </AppBar>
   );

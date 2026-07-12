@@ -13,6 +13,15 @@ import {
 } from "@mui/material";
 import { LocalizationProvider, DatePicker } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import {
+  LocalGasStation,
+  Build,
+  Shield,
+  AddRoad,
+  LocalParking,
+  Description,
+} from "@mui/icons-material";
+import type { SvgIconComponent } from "@mui/icons-material";
 import { useAppSelector } from "../../store/hooks";
 import type { Expense, ExpenseCategory } from "../../types";
 
@@ -42,14 +51,14 @@ interface FormErrors {
 const expenseCategories: {
   value: ExpenseCategory;
   label: string;
-  icon: string;
+  icon: SvgIconComponent;
 }[] = [
-  { value: "fuel", label: "Fuel", icon: "⛽" },
-  { value: "maintenance", label: "Maintenance", icon: "🔧" },
-  { value: "insurance", label: "Insurance", icon: "🛡️" },
-  { value: "toll", label: "Toll", icon: "🛣️" },
-  { value: "parking", label: "Parking", icon: "🅿️" },
-  { value: "other", label: "Other", icon: "📝" },
+  { value: "fuel", label: "Fuel", icon: LocalGasStation },
+  { value: "maintenance", label: "Maintenance", icon: Build },
+  { value: "insurance", label: "Insurance", icon: Shield },
+  { value: "toll", label: "Toll", icon: AddRoad },
+  { value: "parking", label: "Parking", icon: LocalParking },
+  { value: "other", label: "Other", icon: Description },
 ];
 
 export default function ExpenseFormDialog({
@@ -226,7 +235,9 @@ export default function ExpenseFormDialog({
               >
                 {expenseCategories.map((cat) => (
                   <MenuItem key={cat.value} value={cat.value}>
-                    {cat.icon} {cat.label}
+                    <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                      <cat.icon fontSize="small" /> {cat.label}
+                    </Box>
                   </MenuItem>
                 ))}
               </TextField>

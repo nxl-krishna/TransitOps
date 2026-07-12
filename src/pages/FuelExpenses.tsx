@@ -28,7 +28,13 @@ import {
   Delete as DeleteIcon,
   LocalGasStation as FuelIcon,
   Receipt as ExpenseIcon,
+  Build as MaintenanceCatIcon,
+  Shield as InsuranceIcon,
+  AddRoad as TollIcon,
+  LocalParking as ParkingIcon,
+  Description as OtherIcon,
 } from "@mui/icons-material";
+import type { SvgIconComponent } from "@mui/icons-material";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import {
   fetchFuelLogs,
@@ -46,6 +52,8 @@ import { fetchVehicles, updateVehicle } from "../store/slices/vehiclesSlice";
 import FuelLogFormDialog from "../components/expenses/FuelLogFormDialog";
 import ExpenseFormDialog from "../components/expenses/ExpenseFormDialog";
 import DeleteConfirmDialog from "../components/common/DeleteConfirmDialog";
+import PageHeader from "../components/common/PageHeader";
+import { BRAND_GRADIENT_SOFT } from "../theme";
 import type { FuelLog, Expense, ExpenseCategory } from "../types";
 
 export default function FuelExpenses() {
@@ -254,16 +262,18 @@ export default function FuelExpenses() {
       : "Unknown Vehicle";
   };
 
+  const categoryIcons: Record<ExpenseCategory, SvgIconComponent> = {
+    fuel: FuelIcon,
+    maintenance: MaintenanceCatIcon,
+    insurance: InsuranceIcon,
+    toll: TollIcon,
+    parking: ParkingIcon,
+    other: OtherIcon,
+  };
+
   const getCategoryIcon = (category: ExpenseCategory) => {
-    const icons: Record<ExpenseCategory, string> = {
-      fuel: "⛽",
-      maintenance: "🔧",
-      insurance: "🛡️",
-      toll: "🛣️",
-      parking: "🅿️",
-      other: "📝",
-    };
-    return icons[category];
+    const Icon = categoryIcons[category];
+    return <Icon fontSize="small" />;
   };
 
   const getCategoryColor = (
@@ -337,26 +347,11 @@ export default function FuelExpenses() {
 
   return (
     <Box>
-      {/* Header */}
-      <Box sx={{ mb: 4 }}>
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
-          <ExpenseIcon sx={{ fontSize: 32, color: "primary.main" }} />
-          <Typography
-            variant="h4"
-            fontWeight={700}
-            sx={{
-              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
-            Fuel & Expenses
-          </Typography>
-        </Box>
-        <Typography variant="body1" color="text.secondary">
-          Track fuel consumption and manage vehicle expenses
-        </Typography>
-      </Box>
+      <PageHeader
+        title="Fuel & Expenses"
+        subtitle="Track fuel consumption and manage vehicle expenses"
+        icon={ExpenseIcon}
+      />
 
       {/* Tabs */}
       <Paper sx={{ mb: 3 }}>
@@ -380,10 +375,11 @@ export default function FuelExpenses() {
 
       {/* Search and Filters */}
       <Paper
+        elevation={0}
         sx={{
           p: 2.5,
           mb: 3,
-          background: "linear-gradient(to right, #fafafa, #ffffff)",
+          background: BRAND_GRADIENT_SOFT,
           border: "1px solid",
           borderColor: "divider",
         }}
@@ -423,12 +419,36 @@ export default function FuelExpenses() {
               sx={{ minWidth: 150 }}
             >
               <MenuItem value="all">All Categories</MenuItem>
-              <MenuItem value="fuel">⛽ Fuel</MenuItem>
-              <MenuItem value="maintenance">🔧 Maintenance</MenuItem>
-              <MenuItem value="insurance">🛡️ Insurance</MenuItem>
-              <MenuItem value="toll">🛣️ Toll</MenuItem>
-              <MenuItem value="parking">🅿️ Parking</MenuItem>
-              <MenuItem value="other">📝 Other</MenuItem>
+              <MenuItem value="fuel">
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                  <FuelIcon fontSize="small" /> Fuel
+                </Box>
+              </MenuItem>
+              <MenuItem value="maintenance">
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                  <MaintenanceCatIcon fontSize="small" /> Maintenance
+                </Box>
+              </MenuItem>
+              <MenuItem value="insurance">
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                  <InsuranceIcon fontSize="small" /> Insurance
+                </Box>
+              </MenuItem>
+              <MenuItem value="toll">
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                  <TollIcon fontSize="small" /> Toll
+                </Box>
+              </MenuItem>
+              <MenuItem value="parking">
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                  <ParkingIcon fontSize="small" /> Parking
+                </Box>
+              </MenuItem>
+              <MenuItem value="other">
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                  <OtherIcon fontSize="small" /> Other
+                </Box>
+              </MenuItem>
             </TextField>
           )}
 
@@ -443,13 +463,6 @@ export default function FuelExpenses() {
                 setSelectedExpense(null);
                 setExpenseDialogOpen(true);
               }
-            }}
-            sx={{
-              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-              boxShadow: "0 4px 14px rgba(102, 126, 234, 0.4)",
-              "&:hover": {
-                boxShadow: "0 6px 20px rgba(102, 126, 234, 0.6)",
-              },
             }}
           >
             {activeTab === 0 ? "Add Fuel Log" : "Add Expense"}
@@ -624,7 +637,11 @@ export default function FuelExpenses() {
                     </TableCell>
                     <TableCell>
                       <Chip
-                        label={`${getCategoryIcon(expense.category)} ${expense.category.charAt(0).toUpperCase() + expense.category.slice(1)}`}
+                        icon={getCategoryIcon(expense.category)}
+                        label={
+                          expense.category.charAt(0).toUpperCase() +
+                          expense.category.slice(1)
+                        }
                         color={getCategoryColor(expense.category)}
                         size="small"
                         sx={{ fontWeight: 600 }}

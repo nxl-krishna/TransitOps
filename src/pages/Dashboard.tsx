@@ -7,6 +7,8 @@ import {
   LocalShipping,
   Person,
   Warning,
+  Dashboard as DashboardIcon,
+  AccountBalanceWallet,
 } from "@mui/icons-material";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { fetchVehicles } from "../store/slices/vehiclesSlice";
@@ -16,6 +18,7 @@ import { fetchMaintenance } from "../store/slices/maintenanceSlice";
 import { fetchFuelLogs } from "../store/slices/fuelLogsSlice";
 import { fetchExpenses } from "../store/slices/expensesSlice";
 import KPICard from "../components/dashboard/KPICard";
+import PageHeader from "../components/common/PageHeader";
 import {
   calculateDashboardKPIs,
   getAvailableDriversCount,
@@ -80,37 +83,11 @@ const Dashboard: React.FC = () => {
 
   return (
     <Box>
-      {/* Header Section */}
-      <Box
-        sx={{
-          mb: 4,
-          pb: 3,
-          borderBottom: "2px solid",
-          borderImage: "linear-gradient(90deg, #667eea, #764ba2) 1",
-        }}
-      >
-        <Typography
-          variant="h4"
-          gutterBottom
-          sx={{
-            fontWeight: 700,
-            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-            backgroundClip: "text",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-          }}
-        >
-          Command Center
-        </Typography>
-        <Typography
-          variant="body1"
-          color="text.secondary"
-          sx={{ fontSize: "1rem" }}
-        >
-          Welcome back, <strong>{user?.email}</strong>! Here's your fleet
-          overview.
-        </Typography>
-      </Box>
+      <PageHeader
+        title="Command Center"
+        subtitle={`Welcome back, ${user?.email}. Here's your fleet overview.`}
+        icon={DashboardIcon}
+      />
 
       {/* Main KPI Cards */}
       <Grid container spacing={3} sx={{ mb: 4 }}>
@@ -432,14 +409,21 @@ const Dashboard: React.FC = () => {
             },
           }}
         >
-          <Typography
-            variant="h5"
-            fontWeight="bold"
-            gutterBottom
-            sx={{ position: "relative", zIndex: 1 }}
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: 1.25,
+              position: "relative",
+              zIndex: 1,
+              mb: 1,
+            }}
           >
-            💰 Financial Summary
-          </Typography>
+            <AccountBalanceWallet sx={{ fontSize: 26 }} />
+            <Typography variant="h5" fontWeight="bold">
+              Financial Summary
+            </Typography>
+          </Box>
           <Grid
             container
             spacing={3}

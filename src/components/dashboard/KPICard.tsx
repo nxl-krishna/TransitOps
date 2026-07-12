@@ -30,12 +30,14 @@ const fadeIn = keyframes`
   }
 `;
 
-const pulse = keyframes`
-  0%, 100% {
-    transform: scale(1);
+const countIn = keyframes`
+  from {
+    opacity: 0;
+    transform: scale(0.85);
   }
-  50% {
-    transform: scale(1.05);
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 `;
 
@@ -114,9 +116,7 @@ const KPICard: React.FC<KPICardProps> = ({
                   backgroundClip: "text",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
-                  animation: loading
-                    ? "none"
-                    : `${pulse} 2s ease-in-out infinite`,
+                  animation: loading ? "none" : `${countIn} 0.4s ease-out`,
                 }}
               >
                 {value}

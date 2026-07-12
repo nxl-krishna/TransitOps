@@ -31,11 +31,14 @@ import {
   Build,
   CheckCircle,
   Cancel,
+  DirectionsCar,
 } from "@mui/icons-material";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { fetchVehicles, deleteVehicle } from "../store/slices/vehiclesSlice";
 import VehicleFormDialog from "../components/vehicles/VehicleFormDialog";
 import DeleteConfirmDialog from "../components/common/DeleteConfirmDialog";
+import PageHeader from "../components/common/PageHeader";
+import { BRAND_GRADIENT_SOFT } from "../theme";
 import { Vehicle, VehicleStatus } from "../types";
 
 const VehicleRegistry: React.FC = () => {
@@ -127,31 +130,11 @@ const VehicleRegistry: React.FC = () => {
 
   return (
     <Box>
-      {/* Header */}
-      <Box
-        sx={{
-          mb: 4,
-          pb: 2,
-          borderBottom: "2px solid",
-          borderImage: "linear-gradient(90deg, #667eea 0%, #764ba2 100%) 1",
-        }}
-      >
-        <Typography
-          variant="h4"
-          sx={{
-            fontWeight: 700,
-            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            mb: 0.5,
-          }}
-        >
-          Vehicle Registry
-        </Typography>
-        <Typography variant="body2" color="text.secondary">
-          Manage your fleet of vehicles
-        </Typography>
-      </Box>
+      <PageHeader
+        title="Vehicle Registry"
+        subtitle="Manage your fleet of vehicles"
+        icon={DirectionsCar}
+      />
 
       {error && (
         <Alert severity="error" sx={{ mb: 3, borderRadius: 2 }}>
@@ -161,11 +144,11 @@ const VehicleRegistry: React.FC = () => {
 
       {/* Controls */}
       <Card
+        elevation={0}
         sx={{
           mb: 3,
           p: 3,
-          background:
-            "linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%)",
+          background: BRAND_GRADIENT_SOFT,
           border: "1px solid",
           borderColor: "divider",
         }}
@@ -209,18 +192,7 @@ const VehicleRegistry: React.FC = () => {
             </Select>
           </FormControl>
 
-          <Button
-            variant="contained"
-            startIcon={<Add />}
-            onClick={handleAddClick}
-            sx={{
-              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-              boxShadow: "0 4px 15px rgba(102, 126, 234, 0.4)",
-              "&:hover": {
-                boxShadow: "0 6px 20px rgba(102, 126, 234, 0.6)",
-              },
-            }}
-          >
+          <Button variant="contained" startIcon={<Add />} onClick={handleAddClick}>
             Add Vehicle
           </Button>
         </Box>

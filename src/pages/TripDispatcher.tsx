@@ -38,6 +38,8 @@ import { fetchDrivers, updateDriver } from "../store/slices/driversSlice";
 import TripFormDialog from "../components/trips/TripFormDialog";
 import CompleteTripDialog from "../components/trips/CompleteTripDialog";
 import DeleteConfirmDialog from "../components/common/DeleteConfirmDialog";
+import PageHeader from "../components/common/PageHeader";
+import { BRAND_GRADIENT_SOFT } from "../theme";
 import type { Trip, TripStatus } from "../types";
 
 export default function TripDispatcher() {
@@ -261,26 +263,11 @@ export default function TripDispatcher() {
 
   return (
     <Box>
-      {/* Header */}
-      <Box sx={{ mb: 4 }}>
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
-          <TruckIcon sx={{ fontSize: 32, color: "primary.main" }} />
-          <Typography
-            variant="h4"
-            fontWeight={700}
-            sx={{
-              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
-            Trip Dispatcher
-          </Typography>
-        </Box>
-        <Typography variant="body1" color="text.secondary">
-          Create and manage logistics trips with intelligent validation
-        </Typography>
-      </Box>
+      <PageHeader
+        title="Trip Dispatcher"
+        subtitle="Create and manage logistics trips with intelligent validation"
+        icon={TruckIcon}
+      />
 
       {error && (
         <Alert severity="error" sx={{ mb: 3 }}>
@@ -290,10 +277,11 @@ export default function TripDispatcher() {
 
       {/* Search and Filters */}
       <Paper
+        elevation={0}
         sx={{
           p: 2.5,
           mb: 3,
-          background: "linear-gradient(to right, #fafafa, #ffffff)",
+          background: BRAND_GRADIENT_SOFT,
           border: "1px solid",
           borderColor: "divider",
         }}
@@ -341,13 +329,6 @@ export default function TripDispatcher() {
             onClick={() => {
               setSelectedTrip(null);
               setFormDialogOpen(true);
-            }}
-            sx={{
-              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-              boxShadow: "0 4px 14px rgba(102, 126, 234, 0.4)",
-              "&:hover": {
-                boxShadow: "0 6px 20px rgba(102, 126, 234, 0.6)",
-              },
             }}
           >
             Create Trip

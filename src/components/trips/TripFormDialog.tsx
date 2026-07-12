@@ -166,7 +166,7 @@ export default function TripFormDialog({
         const cargoWeight = parseFloat(formData.cargoWeight);
         if (cargoWeight > selectedVehicle.maxLoadCapacity) {
           setValidationWarning(
-            `⚠️ CRITICAL: Cargo weight (${cargoWeight} kg) exceeds vehicle capacity (${selectedVehicle.maxLoadCapacity} kg). Please select a different vehicle or reduce cargo weight.`,
+            `CRITICAL: Cargo weight (${cargoWeight} kg) exceeds vehicle capacity (${selectedVehicle.maxLoadCapacity} kg). Please select a different vehicle or reduce cargo weight.`,
           );
           return false;
         }
@@ -174,7 +174,7 @@ export default function TripFormDialog({
         // Check vehicle availability
         if (selectedVehicle.status !== "available" && !trip) {
           setValidationWarning(
-            `⚠️ Vehicle "${selectedVehicle.name}" is currently ${selectedVehicle.status.replace("-", " ")}. Please select an available vehicle.`,
+            `Vehicle "${selectedVehicle.name}" is currently ${selectedVehicle.status.replace("-", " ")}. Please select an available vehicle.`,
           );
           return false;
         }
@@ -189,7 +189,7 @@ export default function TripFormDialog({
 
         if (licenseExpiry < today) {
           setValidationWarning(
-            `⚠️ CRITICAL: Driver "${selectedDriver.name}" has an expired license (expired on ${new Date(
+            `CRITICAL: Driver "${selectedDriver.name}" has an expired license (expired on ${new Date(
               selectedDriver.licenseExpiry,
             ).toLocaleDateString()}). Cannot assign to trip.`,
           );
@@ -199,7 +199,7 @@ export default function TripFormDialog({
         // Check driver availability
         if (selectedDriver.dutyStatus !== "available" && !trip) {
           setValidationWarning(
-            `⚠️ Driver "${selectedDriver.name}" is currently ${selectedDriver.dutyStatus.replace("-", " ")}. Please select an available driver.`,
+            `Driver "${selectedDriver.name}" is currently ${selectedDriver.dutyStatus.replace("-", " ")}. Please select an available driver.`,
           );
           return false;
         }

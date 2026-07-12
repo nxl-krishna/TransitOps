@@ -182,7 +182,7 @@ export default function MaintenanceFormDialog({
         <LocalizationProvider dateAdapter={AdapterDateFns}>
           {formData.status === "in-progress" && !maintenance && (
             <Alert severity="info" sx={{ mb: 2 }}>
-              ⚠️ Setting status to "In Progress" will automatically change the
+              Setting status to "In Progress" will automatically change the
               vehicle status to "In Shop".
             </Alert>
           )}

@@ -308,7 +308,7 @@ const DriverFormDialog: React.FC<DriverFormDialogProps> = ({
             new Date(formData.licenseExpiry) < new Date() && (
               <Grid size={{ xs: 12 }}>
                 <Alert severity="error" sx={{ borderRadius: 2 }}>
-                  ⚠️ <strong>Warning:</strong> This license has expired! Driver
+                  <strong>Warning:</strong> This license has expired! Driver
                   cannot be assigned to trips.
                 </Alert>
               </Grid>

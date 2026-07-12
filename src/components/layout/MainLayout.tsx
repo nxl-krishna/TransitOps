@@ -1,11 +1,12 @@
 import React, { useState } from "react";
 import { Box, Toolbar } from "@mui/material";
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import Header from "./Header";
 import Sidebar from "./Sidebar";
 
 const MainLayout: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
 
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
@@ -23,12 +24,14 @@ const MainLayout: React.FC = () => {
           p: 3,
           width: { sm: `calc(100% - 240px)` },
           height: "100vh",
-          backgroundColor: "#f5f5f5",
+          backgroundColor: "background.default",
           overflowY: "auto",
         }}
       >
         <Toolbar />
-        <Outlet />
+        <Box key={location.pathname} className="page-fade-in">
+          <Outlet />
+        </Box>
       </Box>
     </Box>
   );

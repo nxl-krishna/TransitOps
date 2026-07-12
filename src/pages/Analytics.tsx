@@ -33,6 +33,7 @@ import { fetchTrips } from "../store/slices/tripsSlice";
 import { fetchMaintenance } from "../store/slices/maintenanceSlice";
 import { fetchFuelLogs } from "../store/slices/fuelLogsSlice";
 import { fetchExpenses } from "../store/slices/expensesSlice";
+import PageHeader from "../components/common/PageHeader";
 import {
   calculateTotalRevenue,
   calculateTotalExpenses,
@@ -127,6 +128,11 @@ export default function Analytics() {
         background: `linear-gradient(135deg, ${color}15 0%, ${color}05 100%)`,
         border: `1px solid ${color}40`,
         boxShadow: "0 4px 12px rgba(0,0,0,0.05)",
+        transition: "transform 0.25s ease, box-shadow 0.25s ease",
+        "&:hover": {
+          transform: "translateY(-4px)",
+          boxShadow: `0 12px 24px ${color}30`,
+        },
       }}
     >
       <CardContent>
@@ -207,26 +213,11 @@ export default function Analytics() {
 
   return (
     <Box>
-      {/* Header */}
-      <Box sx={{ mb: 4 }}>
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
-          <AnalyticsIcon sx={{ fontSize: 32, color: "primary.main" }} />
-          <Typography
-            variant="h4"
-            fontWeight={700}
-            sx={{
-              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
-            Operational Analytics
-          </Typography>
-        </Box>
-        <Typography variant="body1" color="text.secondary">
-          Comprehensive insights into fleet performance and financial metrics
-        </Typography>
-      </Box>
+      <PageHeader
+        title="Operational Analytics"
+        subtitle="Comprehensive insights into fleet performance and financial metrics"
+        icon={AnalyticsIcon}
+      />
 
       {/* KPI Cards */}
       <Grid container spacing={3} sx={{ mb: 4 }}>
